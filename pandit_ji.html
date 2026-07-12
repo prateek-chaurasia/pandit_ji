@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f2418">
+  <title>पंडित जी | देहरादून</title>
+  <style>
+    :root { --maroon:#8f2418; --saffron:#e7771c; --cream:#fff8ed; --ink:#2e2621; --muted:#6d6259; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:Arial, "Nirmala UI", sans-serif; line-height:1.55; }
+    .nav { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px max(5%, 32px); background:rgba(255,255,255,.96); box-shadow:0 2px 15px rgba(55,24,12,.1); }
+    .brand { color:var(--maroon); font-family:Georgia, serif; font-size:1.25rem; font-weight:bold; text-decoration:none; white-space:nowrap; }
+    .nav-links { display:flex; gap:5px; align-items:center; }
+    .nav-links a { color:var(--ink); padding:8px 12px; font-size:.94rem; font-weight:600; text-decoration:none; border-radius:20px; }
+    .nav-links a:hover { background:#fff0db; color:var(--maroon); }
+    .nav-links .contact { color:white; background:var(--maroon); }
+    .nav-links .contact:hover { color:white; background:#70170f; }
+    .hero { position:relative; overflow:hidden; min-height:360px; display:grid; place-items:center; text-align:center; padding:70px 20px; color:white; background:linear-gradient(125deg, #6f1b14, #af3d18 55%, #dc751d); }
+    .hero::before, .hero::after { position:absolute; color:rgba(255,222,165,.12); font-family:Georgia,serif; font-size:18rem; line-height:1; content:'ॐ'; }
+    .hero::before { top:-65px; left:5%; } .hero::after { right:5%; bottom:-115px; }
+    .hero > div { position:relative; z-index:1; }
+    .eyebrow { display:inline-block; padding:5px 12px; color:#ffddb0; font-size:.8rem; font-weight:bold; letter-spacing:1.2px; border:1px solid rgba(255,255,255,.45); border-radius:20px; }
+    h1 { margin:13px 0 8px; font-family:Georgia, serif; font-size:clamp(2.1rem, 6vw, 3.6rem); line-height:1.15; }
+    .hero p { max-width:620px; margin:0 auto 24px; font-size:clamp(1rem, 2.5vw, 1.18rem); }
+    .cta { display:inline-block; padding:12px 21px; color:white; background:var(--saffron); border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 5px 15px rgba(0,0,0,.2); }
+    .cta:hover { background:#cb5d0d; }
+    .wrap { width:min(1120px, 91%); margin:0 auto; }
+    section { padding:62px 0; }
+    .section-head { text-align:center; max-width:620px; margin:0 auto 28px; }
+    h2 { margin:0 0 6px; color:var(--maroon); font-family:Georgia, serif; font-size:clamp(1.7rem, 4vw, 2.2rem); }
+    .section-head p { color:var(--muted); margin:0; }
+    .services { display:grid; grid-template-columns:repeat(4, 1fr); gap:15px; }
+    .service { overflow:hidden; background:white; border-radius:12px; box-shadow:0 5px 18px rgba(70,39,17,.09); }
+    .service-art { height:104px; display:grid; place-items:center; color:#fff0d1; font-family:Georgia,serif; font-size:3.6rem; background:linear-gradient(135deg, #8f2418, #d7691c); }
+    .service-art.kundli { background:linear-gradient(135deg, #76331c, #b78427); }
+    .service-art.wedding { background:linear-gradient(135deg, #a21c32, #de7134); }
+    .service-art.temple { background:linear-gradient(135deg, #703021, #b75b1d); }
+    .service p { margin:0; padding:12px; font-weight:bold; text-align:center; }
+    .booking-bg { background:#f4e5cf; }
+    .booking { display:grid; grid-template-columns:.85fr 1.15fr; overflow:hidden; background:white; border-radius:16px; box-shadow:0 12px 30px rgba(91,45,16,.14); }
+    .booking-note { position:relative; overflow:hidden; padding:38px; color:white; background:linear-gradient(145deg, #7b1f14, #a9401b); }
+    .booking-note::after { position:absolute; right:15px; bottom:-75px; color:rgba(255,230,177,.14); content:'🪔'; font-size:10rem; }
+    .booking-note > * { position:relative; z-index:1; }
+    .booking-note h2 { color:#ffe2b9; }
+    .booking-note ul { padding-left:20px; }
+    form { padding:30px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; margin:0 0 5px; font-size:.88rem; font-weight:bold; }
+    .full { grid-column:1 / -1; }
+    input, select, textarea { width:100%; padding:11px 12px; color:var(--ink); font:inherit; border:1px solid #ded3c7; border-radius:7px; background:#fffdf9; }
+    input:focus, select:focus, textarea:focus { outline:2px solid #efae70; border-color:var(--saffron); }
+    textarea { min-height:82px; resize:vertical; }
+    button { width:100%; margin-top:18px; padding:13px; color:white; background:var(--maroon); border:0; border-radius:8px; font:inherit; font-weight:bold; cursor:pointer; }
+    button:hover { background:#70170f; }
+    .contact-panel { display:flex; align-items:center; justify-content:space-between; gap:25px; padding:26px 30px; background:var(--maroon); color:white; border-radius:13px; }
+    .contact-panel h2 { color:#ffe1b0; }
+    .contact-panel p { margin:5px 0 0; }
+    .email-link { display:inline-block; padding:12px 18px; color:var(--maroon); background:#fff4df; border-radius:8px; font-weight:bold; text-decoration:none; white-space:nowrap; }
+    .whatsapp { position:fixed; right:18px; bottom:18px; z-index:9; padding:11px 15px; color:white; background:#168d3e; border-radius:25px; box-shadow:0 4px 13px rgba(0,0,0,.25); font-weight:bold; text-decoration:none; }
+    footer { padding:18px; color:#77685a; background:#fff; text-align:center; font-size:.88rem; }
+    @media (max-width:720px) { .nav { padding:10px 4%; } .nav-links { gap:0; } .nav-links a { padding:7px 8px; font-size:.78rem; } .services { grid-template-columns:repeat(2, 1fr); } .booking { grid-template-columns:1fr; } .booking-note { padding:28px; } form { padding:24px 18px; } .contact-panel { align-items:flex-start; flex-direction:column; } }
+    @media (max-width:390px) { .brand { font-size:1rem; } .nav-links a { padding:6px; font-size:.7rem; } .fields { grid-template-columns:1fr; } .full { grid-column:auto; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="मुख्य नेविगेशन">
+    <a class="brand" href="#home">ॐ पंडित जी</a>
+    <div class="nav-links">
+      <a href="#services">सेवाएं</a>
+      <a href="#booking">बुकिंग</a>
+      <a class="contact" href="mailto:prateek.chaurasia2728@gmail.com?subject=Pandit%20Ji%20Enquiry">Contact us</a>
+    </div>
+  </nav>
+  <main>
+    <header class="hero" id="home">
+      <div>
+        <span class="eyebrow">DEHRADUN • उत्तराखंड</span>
+        <h1>पंडित जी नियर देहरादून</h1>
+        <p>ज्योतिष, कर्मकाण्ड एवं वैदिक संस्कारों के लिए विश्वसनीय मार्गदर्शन और सेवा।</p>
+        <a class="cta" href="#booking">ऑनलाइन बुकिंग करें</a>
+      </div>
+    </header>
+    <section id="services"><div class="wrap">
+      <div class="section-head"><h2>हमारी सेवाएं</h2><p>हर शुभ अवसर के लिए विधि-विधान से पूजा एवं परामर्श</p></div>
+      <div class="services">
+        <article class="service"><div class="service-art" role="img" aria-label="पूजा का दीपक">🪔</div><p>ज्योतिष परामर्श</p></article>
+        <article class="service"><div class="service-art kundli" role="img" aria-label="जन्म कुंडली">✧</div><p>जन्म कुंडली निर्माण</p></article>
+        <article class="service"><div class="service-art wedding" role="img" aria-label="विवाह संस्कार">❦</div><p>विवाह मिलान व संस्कार</p></article>
+        <article class="service"><div class="service-art temple" role="img" aria-label="मंदिर और पूजा">ॐ</div><p>कथा, पाठ एवं पूजन</p></article>
+      </div>
+    </div></section>
+    <section class="booking-bg" id="booking"><div class="wrap">
+      <div class="booking">
+        <aside class="booking-note"><h2>अपनी पूजा बुक करें</h2><p>अपनी आवश्यकता साझा करें—हम जल्दी ही आपसे संपर्क करेंगे।</p><ul><li>सुविधाजनक तिथि चुनें</li><li>घर या आयोजन स्थल पर सेवा</li><li>देहरादून एवं आसपास</li></ul></aside>
+        <form action="mailto:prateek.chaurasia2728@gmail.com" method="post" enctype="text/plain">
+          <div class="fields">
+            <div><label for="name">आपका नाम</label><input id="name" name="नाम" required placeholder="नाम लिखें"></div>
+            <div><label for="phone">मोबाइल नंबर</label><input id="phone" name="मोबाइल" type="tel" required placeholder="मोबाइल नंबर"></div>
+            <div><label for="service">सेवा चुनें</label><select id="service" name="सेवा" required><option value="">सेवा चुनें</option><option>ज्योतिष परामर्श</option><option>जन्म कुंडली निर्माण</option><option>विवाह मिलान / संस्कार</option><option>भागवत कथा / सुंदरकांड</option><option>गृह प्रवेश पूजन</option><option>नवग्रह शांति</option><option>यज्ञोपवीत संस्कार</option></select></div>
+            <div><label for="date">पसंदीदा तिथि</label><input id="date" name="तिथि" type="date"></div>
+            <div class="full"><label for="details">स्थान या अतिरिक्त विवरण</label><textarea id="details" name="विवरण" placeholder="पूजा का स्थान, समय या कोई विशेष जानकारी"></textarea></div>
+          </div>
+          <button type="submit">बुकिंग अनुरोध भेजें</button>
+        </form>
+      </div>
+    </div></section>
+    <section id="contact"><div class="wrap"><div class="contact-panel"><div><h2>संपर्क करें</h2><p>📞 8077847343 &nbsp; | &nbsp; 9927977462</p></div><a class="email-link" href="mailto:prateek.chaurasia2728@gmail.com?subject=Pandit%20Ji%20Enquiry">ईमेल भेजें</a></div></div></section>
+  </main>
+  <a class="whatsapp" href="https://wa.me/918077847343" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <footer>© 2026 पंडित जी नियर देहरादून</footer>
+</body>
+</html>

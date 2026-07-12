@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: mysql+pymysql://pandit_user:pandit_password@db:3306/pandit_ji
+    depends_on: [db]
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: pandit_ji
+      MYSQL_USER: pandit_user
+      MYSQL_PASSWORD: pandit_password
+      MYSQL_ROOT_PASSWORD: change-this-root-password
+    volumes: [mysql_data:/var/lib/mysql]
+volumes:
+  mysql_data:
